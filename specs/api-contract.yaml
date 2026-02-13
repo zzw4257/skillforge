@@ -1,0 +1,143 @@
+openapi: 3.0.3
+info:
+  title: SkillForge Gateway API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /skills:
+    get:
+      summary: List skills
+      responses:
+        '200':
+          description: skills list
+    post:
+      summary: Register skill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkillInput'
+      responses:
+        '201':
+          description: created
+  /orders:
+    post:
+      summary: Create order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderInput'
+      responses:
+        '201':
+          description: created
+  /payments/verify:
+    post:
+      summary: Verify payment proof
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentVerifyInput'
+      responses:
+        '200':
+          description: verified and token issued
+  /execute:
+    post:
+      summary: Execute paid skill
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecuteInput'
+      responses:
+        '200':
+          description: execution result
+  /ratings:
+    post:
+      summary: Submit rating for an execution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RatingInput'
+      responses:
+        '201':
+          description: rating created
+    get:
+      summary: List ratings
+      responses:
+        '200':
+          description: ratings list
+  /moltbook/tick:
+    post:
+      summary: Trigger moltbook publisher tick
+      responses:
+        '200':
+          description: tick result
+  /moltbook/posts:
+    get:
+      summary: List simulated moltbook posts
+      responses:
+        '200':
+          description: posts list
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    SkillInput:
+      type: object
+      required: [slug, version, title, price_usdc]
+      properties:
+        slug: { type: string }
+        version: { type: string }
+        title: { type: string }
+        description: { type: string }
+        price_usdc: { type: number }
+    OrderInput:
+      type: object
+      required: [skill_slug, buyer_id]
+      properties:
+        skill_slug: { type: string }
+        buyer_id: { type: string }
+    PaymentVerifyInput:
+      type: object
+      required: [order_id, tx_hash]
+      properties:
+        order_id: { type: string }
+        tx_hash: { type: string }
+    ExecuteInput:
+      type: object
+      required: [skill_slug, payload]
+      properties:
+        skill_slug: { type: string }
+        payload:
+          type: object
+          additionalProperties: true
+    RatingInput:
+      type: object
+      required: [execution_id, score]
+      properties:
+        execution_id: { type: string }
+        score:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment: { type: string }

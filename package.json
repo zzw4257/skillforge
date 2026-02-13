@@ -1,0 +1,16 @@
+{
+  "name": "skillforge",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:gateway": "node services/gateway/src/server.js",
+    "dev:console": "npm --workspace @skillforge/console run dev",
+    "build:console": "npm --workspace @skillforge/console run build",
+    "preview:console": "npm --workspace @skillforge/console run preview",
+    "dev": "echo 'Run two terminals: npm run dev:gateway and npm run dev:console'"
+  }
+}

@@ -1,0 +1,31 @@
+version: 1
+milestones:
+  - id: M1
+    name: 核心闭环跑通
+    criteria:
+      - 技能可注册并可查询
+      - 订单可创建并返回支付要求
+      - 提交支付证明后可获得访问令牌
+      - 使用令牌可调用技能并拿到结果
+  - id: M2
+    name: 证据完整
+    criteria:
+      - 所有关键步骤都有 event log
+      - 每次调用可追踪 order_id 与 execution_id
+      - 至少 2 次成功调用记录
+  - id: M3
+    name: 比赛提交完备
+    criteria:
+      - README 可复现
+      - 演示视频脚本可走通
+      - X 发帖要素齐全（项目名/一句话价值/demo 链接/LabLab 链接）
+
+quality_gates:
+  api:
+    - 所有写接口具备幂等保护
+    - 错误码统一（400/401/409/422/500）
+  security:
+    - 服务端不暴露私钥与密钥
+    - token 默认 10 分钟过期
+  observability:
+    - 每个请求写 event_type + actor + timestamp
